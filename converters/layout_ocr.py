@@ -19,7 +19,7 @@ import pytesseract
 from PIL import Image
 
 from converters import tesseract_config  # noqa: F401  (sets tesseract cmd + PATH)
-from converters.confidence import LOW_CONF  # shared low-confidence threshold (60)
+from converters.confidence import LOW_CONF, tokens_from_data  # shared with plain-OCR path
 
 # Region label groups produced by PP-DocLayout_plus-L.
 DOC_TITLE_LABELS = {"doc_title"}
@@ -68,6 +68,7 @@ def process_page_image(
     images_dir: Path,
     page_index: int,
     collect_conf: bool = False,
+    collect_tokens: bool = False,
 ):
     """Run layout-aware extraction on a rendered page.
 
@@ -79,6 +80,16 @@ def process_page_image(
     and cropped figures, which carry no Tesseract text confidence. The default-off
     flag keeps the legacy 2-tuple contract for other callers (image_converter,
     benchmark) unchanged.
+
+    When ``collect_tokens=True`` (research-dump mode only) a per-word token list is
+    appended as the final tuple element (after ``conf`` if ``collect_conf`` is also
+    set, otherwise directly after ``counts``). Each token carries a nested
+    ``region`` dict — ``{region_id, reading_order, label, bbox (full-page px),
+    paddle_det_score}`` — identifying the LayoutDetection region it came from,
+    with the word bbox translated from crop-relative back to full-page
+    coordinates. Only Tesseract-OCR'd regions (text/title/formula/table-grid
+    fallback) contribute tokens; img2table-parsed tables and cropped figures have
+    no per-word data to report.
     """
     import numpy as np
 
@@ -92,13 +103,35 @@ def process_page_image(
     counts = {"table_count": 0, "image_count": 0, "formula_count": 0}
     md_parts = []
     page_confs: list[float] = []  # pooled per-word confidences from all _ocr regions
+    page_tokens: list[dict] = []
+    token_counter = 0
     fig_n = 0
 
-    for b in boxes:
+    for region_id, b in enumerate(boxes):
         label = b.get("label", "text")
-        crop = _crop(img, b.get("coordinate"))
+        crop, crop_bbox = _crop(img, b.get("coordinate"))
         if crop is None:
             continue
+
+        region_info = None
+        if collect_tokens:
+            coord = b.get("coordinate")
+            region_info = {
+                "region_id": region_id,
+                "reading_order": region_id,  # boxes are already in reading order
+                "label": label,
+                "bbox": [int(round(v)) for v in coord],
+                "paddle_det_score": b.get("score"),
+            }
+
+        def _emit(text: str, confs: list[float], tokens: list[dict]) -> None:
+            nonlocal token_counter
+            page_confs.extend(confs)
+            if collect_tokens:
+                for t in tokens:
+                    t["region"] = region_info
+                page_tokens.extend(tokens)
+                token_counter += len(tokens)
 
         if label in TABLE_LABELS:
             table_md = _table_to_markdown(crop, lang) or _ocr_table_grid(crop, lang)
@@ -106,10 +139,10 @@ def process_page_image(
                 md_parts.append(table_md)
                 counts["table_count"] += 1
             else:  # not a real grid -> fall back to plain text
-                text, confs = _ocr(crop, lang)
+                text, confs, tokens = _ocr(crop, lang, offset=crop_bbox[:2], id_start=token_counter)
                 if text:
                     md_parts.append(text)
-                    page_confs.extend(confs)
+                    _emit(text, confs, tokens)
         elif label in FIGURE_LABELS:
             fig_n += 1
             fname = f"page_{page_index:04d}_fig_{fig_n}.png"
@@ -117,43 +150,55 @@ def process_page_image(
             md_parts.append(f"![](images/{fname})")
             counts["image_count"] += 1
         elif label in DOC_TITLE_LABELS:
-            text, confs = _ocr(crop, lang)
+            text, confs, tokens = _ocr(crop, lang, offset=crop_bbox[:2], id_start=token_counter)
             if text:
                 md_parts.append(f"# {text}")
-                page_confs.extend(confs)
+                _emit(text, confs, tokens)
         elif label in TITLE_LABELS:
-            text, confs = _ocr(crop, lang)
+            text, confs, tokens = _ocr(crop, lang, offset=crop_bbox[:2], id_start=token_counter)
             if text:
                 md_parts.append(f"## {text}")
-                page_confs.extend(confs)
+                _emit(text, confs, tokens)
         else:  # text + formula labels -> inline text
-            text, confs = _ocr(crop, lang)
+            text, confs, tokens = _ocr(crop, lang, offset=crop_bbox[:2], id_start=token_counter)
             if text:
                 md_parts.append(text)
-                page_confs.extend(confs)
+                _emit(text, confs, tokens)
                 if label in FORMULA_LABELS:
                     counts["formula_count"] += 1
 
     markdown = "\n\n".join(md_parts)
-    if not collect_conf:
-        return markdown, counts
+
     if page_confs:
         mean = round(sum(page_confs) / len(page_confs), 1)
         low = sum(1 for c in page_confs if c < LOW_CONF)
         conf = (mean, low, "")  # html highlight not built for hybrid regions yet
     else:
         conf = None
+
+    if not collect_conf and not collect_tokens:
+        return markdown, counts
+    if collect_tokens:
+        if collect_conf:
+            return markdown, counts, conf, page_tokens
+        return markdown, counts, page_tokens
     return markdown, counts, conf
 
 
-def _ocr(crop: Image.Image, lang: str) -> tuple[str, list[float]]:
-    """OCR a text region; return (text, per-word confidence values).
+def _ocr(
+    crop: Image.Image, lang: str, offset: tuple[int, int] = (0, 0), id_start: int = 0
+) -> tuple[str, list[float], list[dict]]:
+    """OCR a text region; return (text, per-word confidence values, raw tokens).
 
     Uses ``image_to_data`` (the same engine pass as ``image_to_string``) so the
     confidences come for free in one pass. Text is rebuilt line-by-line and the
     confidences are filtered exactly as confidence.py does for plain OCR: skip
     empty words and skip Tesseract's -1 non-text sentinel. A region with no valid
-    words returns ("", []) and so contributes nothing to the page mean.
+    words returns ("", [], []) and so contributes nothing to the page mean.
+    ``tokens`` is built by the shared ``tokens_from_data`` (confidence.py) with
+    ``offset`` translating crop-relative bbox to full-page coordinates; it's
+    cheap to always build (same dict, no extra OCR pass) and is only kept by the
+    caller when ``collect_tokens`` is requested.
     """
     data = pytesseract.image_to_data(crop, lang=lang, output_type=pytesseract.Output.DICT)
     lines: dict[tuple, list[str]] = {}
@@ -173,18 +218,19 @@ def _ocr(crop: Image.Image, lang: str) -> tuple[str, list[float]]:
         lines[key].append(word)
         confs.append(conf)
     text = "\n".join(" ".join(lines[k]) for k in order).strip()
-    return text, confs
+    tokens = tokens_from_data(data, offset=offset, id_start=id_start)
+    return text, confs, tokens
 
 
-def _crop(img: Image.Image, bbox) -> Image.Image | None:
+def _crop(img: Image.Image, bbox) -> tuple[Image.Image | None, tuple[int, int, int, int] | None]:
     if not bbox or len(bbox) != 4:
-        return None
+        return None, None
     x1, y1, x2, y2 = (int(round(v)) for v in bbox)
     x1, y1 = max(0, x1), max(0, y1)
     x2, y2 = min(img.width, x2), min(img.height, y2)
     if x2 - x1 < 4 or y2 - y1 < 4:
-        return None
-    return img.crop((x1, y1, x2, y2))
+        return None, None
+    return img.crop((x1, y1, x2, y2)), (x1, y1, x2, y2)
 
 
 def _table_to_markdown(crop: Image.Image, lang: str) -> str | None:

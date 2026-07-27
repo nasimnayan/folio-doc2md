@@ -190,6 +190,7 @@ def convert_pdf(
     force_plain_pages: set | None = None,
     skip_pages: set | None = None,
     before_page_callback=None,
+    research_dump: bool = False,
 ) -> dict:
     """Convert a PDF to Markdown.
 
@@ -212,6 +213,14 @@ def convert_pdf(
     - before_page_callback(i): called just before a page is *actually processed*
       (not for done/skip pages) so the caller can checkpoint which page is in
       flight, enabling poison-page detection after a hard crash.
+
+    Research-dump mode (research_dump=True, default off — see
+    research/diagnosis_report.md §3): persists the raw per-word OCR tokens that
+    are otherwise computed and discarded, to jobs/<id>/tokens/<page>.json (one
+    file per OCR'd page, sibling to images_dir). Digital pages are also forced
+    through the OCR path in this mode (row gets "forced_ocr": True) so every
+    page in a research run produces tokens. When research_dump is False (the
+    default), this parameter changes nothing about behavior or outputs.
     """
     done_pages = done_pages or set()
     prior_pages = prior_pages or {}
@@ -276,6 +285,8 @@ def convert_pdf(
         conf_info = None  # (mean, low, html) when OCR confidence was captured
         conf_scope = "full_page"  # plain OCR covers the whole page; hybrid is partial
         rendered_img = None  # full-res render, reused for the preview when present
+        page_tokens = None  # research-dump only: raw per-word token list
+        ocr_config = None  # research-dump only: "plain" | "hybrid" (actual engine used)
 
         dominant_img = None
         image_heavy = False
@@ -288,7 +299,10 @@ def convert_pdf(
                     _image_coverage_fraction(page) >= IMAGE_CONTENT_COVERAGE_THRESHOLD
                 )
 
-        if len(text) > DIGITAL_TEXT_THRESHOLD and dominant_img is None and not image_heavy:
+        is_digital = len(text) > DIGITAL_TEXT_THRESHOLD and dominant_img is None and not image_heavy
+        forced_ocr = is_digital and research_dump  # research-dump forces OCR even on digital pages
+
+        if is_digital and not research_dump:
             page_md = pymupdf4llm.to_markdown(
                 doc, pages=[i], write_images=True, image_path=str(images_dir), use_ocr=False
             ).strip()
@@ -314,21 +328,39 @@ def convert_pdf(
 
             if use_layout and i not in force_plain_pages:
                 try:
-                    page_md, layout_counts, conf_hybrid = layout_ocr.process_page_image(
-                        ocr_img, lang, images_dir, i, collect_conf=True
-                    )
+                    if research_dump:
+                        page_md, layout_counts, conf_hybrid, page_tokens = layout_ocr.process_page_image(
+                            ocr_img, lang, images_dir, i, collect_conf=True, collect_tokens=True
+                        )
+                    else:
+                        page_md, layout_counts, conf_hybrid = layout_ocr.process_page_image(
+                            ocr_img, lang, images_dir, i, collect_conf=True
+                        )
+                    ocr_config = "hybrid"
                     if conf_hybrid is not None:
                         # Partial (text-region) confidence — distinct from plain OCR.
                         conf_info = conf_hybrid
                         conf_scope = "text_regions"
                 except Exception:
-                    page_md, c_mean, c_low, c_html = confidence.ocr_with_confidence(ocr_img, lang)
+                    if research_dump:
+                        page_md, c_mean, c_low, c_html, page_tokens = confidence.ocr_with_confidence(
+                            ocr_img, lang, collect_tokens=True
+                        )
+                    else:
+                        page_md, c_mean, c_low, c_html = confidence.ocr_with_confidence(ocr_img, lang)
                     conf_info = (c_mean, c_low, c_html)
                     layout_counts = None
+                    ocr_config = "plain"  # layout crashed; plain Tesseract is what actually ran
             else:
-                page_md, c_mean, c_low, c_html = confidence.ocr_with_confidence(ocr_img, lang)
+                if research_dump:
+                    page_md, c_mean, c_low, c_html, page_tokens = confidence.ocr_with_confidence(
+                        ocr_img, lang, collect_tokens=True
+                    )
+                else:
+                    page_md, c_mean, c_low, c_html = confidence.ocr_with_confidence(ocr_img, lang)
                 conf_info = (c_mean, c_low, c_html)
                 layout_counts = None
+                ocr_config = "plain"
 
             source = "ocr"
             if searchable_callback:
@@ -351,6 +383,8 @@ def convert_pdf(
 
         row = {"page": i, "source": source, "preview": preview_name}
         row.update(text_stats(page_md))
+        if forced_ocr:
+            row["forced_ocr"] = True
         if layout_counts is not None:
             row["image_count"] = layout_counts.get("image_count", 0)
             row["table_count"] = layout_counts.get("table_count", 0)
@@ -371,6 +405,22 @@ def convert_pdf(
                     json.dumps({"mean": c_mean, "low": c_low, "html": c_html}, ensure_ascii=False),
                     encoding="utf-8",
                 )
+        if research_dump and page_tokens is not None:
+            tokens_dir = images_dir.parent / "tokens"
+            tokens_dir.mkdir(parents=True, exist_ok=True)
+            tokens_payload = {
+                "page": i,
+                "page_width": ocr_img.width,
+                "page_height": ocr_img.height,
+                "dpi": dpi,
+                "config": ocr_config,
+                "engine": "tesseract",
+                "tokens": page_tokens,
+            }
+            (tokens_dir / f"{i}.json").write_text(
+                json.dumps(tokens_payload, ensure_ascii=False),
+                encoding="utf-8",
+            )
         page_rows.append(row)
 
         if page_callback:

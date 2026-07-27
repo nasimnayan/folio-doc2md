@@ -94,6 +94,13 @@ def main() -> None:
     images_dir = job_dir / "images"
     images_dir.mkdir(parents=True, exist_ok=True)
 
+    # Research-dump mode (see research/diagnosis_report.md §3): opt-in via
+    # job.json, overridable on by the env var for ad-hoc research runs without
+    # touching job.json. Default off — behavior/outputs unchanged when off.
+    research_dump = bool(job.get("research_dump", False))
+    if os.environ.get("MARKFEED_RESEARCH_DUMP") == "1":
+        research_dump = True
+
     write_json_atomic(
         progress_path,
         {"status": "running", "done": 0, "total": 0, "page": None, "updated_at": _now()},
@@ -187,6 +194,7 @@ def main() -> None:
                 force_plain_pages=force_plain_pages,
                 skip_pages=skip_pages,
                 before_page_callback=before_page,
+                research_dump=research_dump,
             )
             rows = result["pages"]
             label_col = "page"
