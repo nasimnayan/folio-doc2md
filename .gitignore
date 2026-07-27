@@ -39,3 +39,26 @@ Thumbs.db
 
 # PaddleOCR/PaddleX downloaded model weights (large; auto-download on first run)
 .paddlex/
+
+# Benchmark: ignore generated results + raw source docs (may be copyrighted).
+# KEEP tracked: manifest.csv, hand-typed groundtruth/*.txt, and the scripts — so the
+# benchmark *definition* lives in git even when the source scans can't.
+benchmark/results/
+benchmark_data/
+
+# research/dump_raw.py output: OCR'd text + page images from copyrighted test PDFs
+# (chemistry-1.pdf etc.) — same do-not-publish reasoning as those PDFs themselves.
+# KEEP tracked: dump_raw.py (the script) and diagnosis_report.md.
+research/raw_dump/
+
+# research/make_sample_research_dump.py output: same copyrighted-source reasoning —
+# rendered page images + OCR'd text land under here. KEEP tracked: the two producer
+# scripts themselves (make_sample_research_dump.py, contentlist_producer.py).
+research/contentlist_samples/
+
+# research: local LLM virtualenv (multi-GB, machine-specific) — never commit.
+# (the generic `venv/` rule above does not match this directory name)
+research/venv-llm/
+
+# research/new_1: generated validation plot (regenerable from the tracked *.py + *.csv)
+research/new_1/*.png

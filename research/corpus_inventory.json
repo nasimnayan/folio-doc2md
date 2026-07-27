@@ -1,0 +1,1037 @@
+{
+  "generated_by": "research/inventory.py",
+  "generated_at": "2026-07-02T23:32:02",
+  "scope": {
+    "included_sources": [
+      "benchmark_data",
+      "benchmark_groundtruth",
+      "root_test_pdfs"
+    ],
+    "excluded": [
+      {
+        "path": "jobs/",
+        "reason": "Ephemeral runtime cache: gitignored, capped at 10 job dirs (server/jobs.py MAX_HISTORY=10), auto-pruned on every new job (server/jobs.py:_prune_history). Not a curated corpus."
+      },
+      {
+        "path": "output/",
+        "reason": "Stale legacy prototype OCR dump (14,836 files) predating the current jobs/<uuid>/ architecture. CLAUDE.md explicitly flags it 'Do NOT commit'."
+      },
+      {
+        "path": "research/new_1/synthetic_fields_50.csv",
+        "reason": "Synthetic tabular field records for trust_transfer_metrics.py / synthetic_validation.py -- not a document/image corpus."
+      }
+    ],
+    "note": "Scope (which folders count as 'corpus/data') was ambiguous in diagnosis_report.md §6 and was confirmed interactively with the user before this script was written; see the conversation and diagnosis_report.md §8."
+  },
+  "sources": {
+    "benchmark_data": {
+      "path": "benchmark_data",
+      "description": "The benchmark corpus (Tesseract-only vs hybrid A/B, see CLAUDE.md 'Benchmark suite'): scanned newspapers (Jugantor e-papers), a Bijoy-encoded legacy Bangla gazette, textbook scans, a digital English research paper, and mixed Bangla+English scans. Referenced by benchmark/dataset/manifest.csv.",
+      "totals": {
+        "file_count": 20,
+        "total_bytes": 198111119,
+        "by_extension": {
+          "pdf": 19,
+          "png": 1
+        }
+      },
+      "documents": [
+        {
+          "relative_path": "benchmark_data/bangla+english.pdf",
+          "extension": "pdf",
+          "size_bytes": 11145658,
+          "kind": "pdf",
+          "page_count": 16,
+          "first_page_size_pt": {
+            "width": 546.0,
+            "height": 626.9
+          },
+          "page_size_uniform_across_document": false,
+          "embedded_images_page0": [
+            {
+              "width_px": 2275,
+              "height_px": 2612,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "benchmark_data/complex pdf/Biology 1st Paper-New Edition(Educationblog24.Com).pdf",
+          "extension": "pdf",
+          "size_bytes": 170505128,
+          "kind": "pdf",
+          "page_count": 445,
+          "first_page_size_pt": {
+            "width": 1277.0,
+            "height": 1798.0
+          },
+          "page_size_uniform_across_document": false,
+          "embedded_images_page0": [
+            {
+              "width_px": 1277,
+              "height_px": 1798,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "benchmark_data/gadget1.pdf",
+          "extension": "pdf",
+          "size_bytes": 117438,
+          "kind": "pdf",
+          "page_count": 2,
+          "first_page_size_pt": {
+            "width": 612.0,
+            "height": 792.0
+          },
+          "page_size_uniform_across_document": true,
+          "embedded_images_page0": [
+            {
+              "width_px": 263,
+              "height_px": 263,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "benchmark_data/gadget2.pdf",
+          "extension": "pdf",
+          "size_bytes": 1392097,
+          "kind": "pdf",
+          "page_count": 15,
+          "first_page_size_pt": {
+            "width": 612.0,
+            "height": 792.0
+          },
+          "page_size_uniform_across_document": true,
+          "embedded_images_page0": [
+            {
+              "width_px": 263,
+              "height_px": 263,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "benchmark_data/gadget3.pdf",
+          "extension": "pdf",
+          "size_bytes": 345905,
+          "kind": "pdf",
+          "page_count": 4,
+          "first_page_size_pt": {
+            "width": 612.0,
+            "height": 792.0
+          },
+          "page_size_uniform_across_document": true,
+          "embedded_images_page0": [
+            {
+              "width_px": 263,
+              "height_px": 263,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "benchmark_data/Jugantor Epaper 5.pdf",
+          "extension": "pdf",
+          "size_bytes": 210200,
+          "kind": "pdf",
+          "page_count": 1,
+          "first_page_size_pt": {
+            "width": 841.9,
+            "height": 1191.1
+          },
+          "page_size_uniform_across_document": true,
+          "embedded_images_page0": [
+            {
+              "width_px": 235,
+              "height_px": 68,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 675,
+              "height_px": 952,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "benchmark_data/Jugantor Epaper1.pdf",
+          "extension": "pdf",
+          "size_bytes": 435386,
+          "kind": "pdf",
+          "page_count": 2,
+          "first_page_size_pt": {
+            "width": 841.9,
+            "height": 1191.1
+          },
+          "page_size_uniform_across_document": true,
+          "embedded_images_page0": [
+            {
+              "width_px": 235,
+              "height_px": 68,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 882,
+              "height_px": 785,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "benchmark_data/Jugantor Epaper2.pdf",
+          "extension": "pdf",
+          "size_bytes": 232401,
+          "kind": "pdf",
+          "page_count": 1,
+          "first_page_size_pt": {
+            "width": 841.9,
+            "height": 1191.1
+          },
+          "page_size_uniform_across_document": true,
+          "embedded_images_page0": [
+            {
+              "width_px": 235,
+              "height_px": 68,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 660,
+              "height_px": 835,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 247,
+              "height_px": 295,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "benchmark_data/Jugantor Epaper3.pdf",
+          "extension": "pdf",
+          "size_bytes": 204947,
+          "kind": "pdf",
+          "page_count": 2,
+          "first_page_size_pt": {
+            "width": 841.9,
+            "height": 1191.1
+          },
+          "page_size_uniform_across_document": true,
+          "embedded_images_page0": [
+            {
+              "width_px": 235,
+              "height_px": 68,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 442,
+              "height_px": 810,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "benchmark_data/Jugantor Epaper4.pdf",
+          "extension": "pdf",
+          "size_bytes": 303985,
+          "kind": "pdf",
+          "page_count": 2,
+          "first_page_size_pt": {
+            "width": 841.9,
+            "height": 1191.1
+          },
+          "page_size_uniform_across_document": true,
+          "embedded_images_page0": [
+            {
+              "width_px": 235,
+              "height_px": 68,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 662,
+              "height_px": 1070,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "benchmark_data/Jugantor Epaper6.pdf",
+          "extension": "pdf",
+          "size_bytes": 217593,
+          "kind": "pdf",
+          "page_count": 1,
+          "first_page_size_pt": {
+            "width": 841.9,
+            "height": 1191.1
+          },
+          "page_size_uniform_across_document": true,
+          "embedded_images_page0": [
+            {
+              "width_px": 235,
+              "height_px": 68,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 667,
+              "height_px": 1095,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "benchmark_data/Jugantor Epaper7.pdf",
+          "extension": "pdf",
+          "size_bytes": 158509,
+          "kind": "pdf",
+          "page_count": 3,
+          "first_page_size_pt": {
+            "width": 841.9,
+            "height": 1191.1
+          },
+          "page_size_uniform_across_document": true,
+          "embedded_images_page0": [
+            {
+              "width_px": 235,
+              "height_px": 68,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "benchmark_data/Jugantor Epaper8.pdf",
+          "extension": "pdf",
+          "size_bytes": 293451,
+          "kind": "pdf",
+          "page_count": 1,
+          "first_page_size_pt": {
+            "width": 841.9,
+            "height": 1191.1
+          },
+          "page_size_uniform_across_document": true,
+          "embedded_images_page0": [
+            {
+              "width_px": 235,
+              "height_px": 68,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 1172,
+              "height_px": 912,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "benchmark_data/Jugantor Epaper9.pdf",
+          "extension": "pdf",
+          "size_bytes": 305328,
+          "kind": "pdf",
+          "page_count": 1,
+          "first_page_size_pt": {
+            "width": 841.9,
+            "height": 1191.1
+          },
+          "page_size_uniform_across_document": true,
+          "embedded_images_page0": [
+            {
+              "width_px": 235,
+              "height_px": 68,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 890,
+              "height_px": 595,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 682,
+              "height_px": 572,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "benchmark_data/Jugantor-২৪ জুন ২০২৬.png",
+          "extension": "png",
+          "size_bytes": 4357172,
+          "kind": "image",
+          "resolution": {
+            "width_px": 1324,
+            "height_px": 3362
+          },
+          "mode": "RGBA",
+          "format": "PNG"
+        },
+        {
+          "relative_path": "benchmark_data/prothomalo1.pdf",
+          "extension": "pdf",
+          "size_bytes": 845047,
+          "kind": "pdf",
+          "page_count": 1,
+          "first_page_size_pt": {
+            "width": 612.0,
+            "height": 792.0
+          },
+          "page_size_uniform_across_document": true,
+          "embedded_images_page0": [
+            {
+              "width_px": 970,
+              "height_px": 90,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 955,
+              "height_px": 1500,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 955,
+              "height_px": 1500,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 508,
+              "height_px": 76,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 186,
+              "height_px": 50,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 2347,
+              "height_px": 117,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 2347,
+              "height_px": 37,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 300,
+              "height_px": 84,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 2347,
+              "height_px": 117,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 17,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 17,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 18,
+              "height_px": 24,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 17,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 17,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 18,
+              "height_px": 24,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "benchmark_data/research paper.pdf",
+          "extension": "pdf",
+          "size_bytes": 3379208,
+          "kind": "pdf",
+          "page_count": 15,
+          "first_page_size_pt": {
+            "width": 595.3,
+            "height": 793.7
+          },
+          "page_size_uniform_across_document": true,
+          "embedded_images_page0": [
+            {
+              "width_px": 119,
+              "height_px": 119,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 248,
+              "height_px": 271,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 236,
+              "height_px": 298,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "benchmark_data/scanned1.pdf",
+          "extension": "pdf",
+          "size_bytes": 1242113,
+          "kind": "pdf",
+          "page_count": 3,
+          "first_page_size_pt": {
+            "width": 612.0,
+            "height": 1008.0
+          },
+          "page_size_uniform_across_document": true,
+          "embedded_images_page0": [
+            {
+              "width_px": 1856,
+              "height_px": 2348,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "benchmark_data/scanned2( bangla+english).pdf",
+          "extension": "pdf",
+          "size_bytes": 567213,
+          "kind": "pdf",
+          "page_count": 1,
+          "first_page_size_pt": {
+            "width": 612.0,
+            "height": 1008.0
+          },
+          "page_size_uniform_across_document": true,
+          "embedded_images_page0": [
+            {
+              "width_px": 1700,
+              "height_px": 2800,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "benchmark_data/www-allbanglanewspaper-org-e-jugantor--utm_source-chatgpt-com.pdf",
+          "extension": "pdf",
+          "size_bytes": 1852340,
+          "kind": "pdf",
+          "page_count": 3,
+          "first_page_size_pt": {
+            "width": 612.0,
+            "height": 792.0
+          },
+          "page_size_uniform_across_document": true,
+          "embedded_images_page0": [
+            {
+              "width_px": 186,
+              "height_px": 50,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 2347,
+              "height_px": 117,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 2347,
+              "height_px": 37,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 300,
+              "height_px": 84,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 227,
+              "height_px": 78,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 53,
+              "height_px": 17,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 1,
+              "height_px": 17,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 2347,
+              "height_px": 117,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 14,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 17,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 17,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 18,
+              "height_px": 24,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 17,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 17,
+              "height_px": 16,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 18,
+              "height_px": 24,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        }
+      ]
+    },
+    "benchmark_groundtruth": {
+      "path": "benchmark/dataset/groundtruth",
+      "description": "Hand-typed + validated ground-truth text files for benchmark_data/, keyed by case_id (see benchmark/dataset/manifest.csv). '_suspect/' holds auto-extracted ground truth quarantined as implausible (legacy Bijoy-encoded Bangla etc.) -- see benchmark/groundtruth.py.",
+      "totals": {
+        "case_folder_count": 1,
+        "label_file_count": 3,
+        "suspect_file_count": 0
+      },
+      "cases": [
+        {
+          "case_id": "research_paper",
+          "label_files": [
+            "p00.txt",
+            "p01.txt",
+            "p02.txt"
+          ]
+        }
+      ],
+      "suspect_files": [],
+      "manifest_cross_check": {
+        "manifest_path": "benchmark/dataset/manifest.csv",
+        "manifest_row_count": 19,
+        "rows_with_label_file": 3,
+        "rows_missing_label_file": [
+          {
+            "case_id": "gadget1",
+            "page": 0,
+            "src_path": "benchmark_data/gadget1.pdf",
+            "gt_type": "manual",
+            "expected_file": "gadget1/p00.txt"
+          },
+          {
+            "case_id": "gadget3",
+            "page": 0,
+            "src_path": "benchmark_data/gadget3.pdf",
+            "gt_type": "manual",
+            "expected_file": "gadget3/p00.txt"
+          },
+          {
+            "case_id": "gadget2",
+            "page": 0,
+            "src_path": "benchmark_data/gadget2.pdf",
+            "gt_type": "manual",
+            "expected_file": "gadget2/p00.txt"
+          },
+          {
+            "case_id": "gadget2",
+            "page": 1,
+            "src_path": "benchmark_data/gadget2.pdf",
+            "gt_type": "manual",
+            "expected_file": "gadget2/p01.txt"
+          },
+          {
+            "case_id": "jugantor4",
+            "page": 0,
+            "src_path": "benchmark_data/Jugantor Epaper4.pdf",
+            "gt_type": "manual",
+            "expected_file": "jugantor4/p00.txt"
+          },
+          {
+            "case_id": "jugantor4",
+            "page": 1,
+            "src_path": "benchmark_data/Jugantor Epaper4.pdf",
+            "gt_type": "manual",
+            "expected_file": "jugantor4/p01.txt"
+          },
+          {
+            "case_id": "jugantor1",
+            "page": 0,
+            "src_path": "benchmark_data/Jugantor Epaper1.pdf",
+            "gt_type": "manual",
+            "expected_file": "jugantor1/p00.txt"
+          },
+          {
+            "case_id": "jugantor7",
+            "page": 0,
+            "src_path": "benchmark_data/Jugantor Epaper7.pdf",
+            "gt_type": "manual",
+            "expected_file": "jugantor7/p00.txt"
+          },
+          {
+            "case_id": "jugantor_png",
+            "page": 0,
+            "src_path": "benchmark_data/Jugantor-২৪ জুন ২০২৬.png",
+            "gt_type": "manual",
+            "expected_file": "jugantor_png/p00.txt"
+          },
+          {
+            "case_id": "biology",
+            "page": 10,
+            "src_path": "benchmark_data/complex pdf/Biology 1st Paper-New Edition(Educationblog24.Com).pdf",
+            "gt_type": "manual",
+            "expected_file": "biology/p10.txt"
+          },
+          {
+            "case_id": "biology",
+            "page": 11,
+            "src_path": "benchmark_data/complex pdf/Biology 1st Paper-New Edition(Educationblog24.Com).pdf",
+            "gt_type": "manual",
+            "expected_file": "biology/p11.txt"
+          },
+          {
+            "case_id": "scanned1",
+            "page": 0,
+            "src_path": "benchmark_data/scanned1.pdf",
+            "gt_type": "manual",
+            "expected_file": "scanned1/p00.txt"
+          },
+          {
+            "case_id": "scanned1",
+            "page": 1,
+            "src_path": "benchmark_data/scanned1.pdf",
+            "gt_type": "manual",
+            "expected_file": "scanned1/p01.txt"
+          },
+          {
+            "case_id": "bangla_english",
+            "page": 0,
+            "src_path": "benchmark_data/bangla+english.pdf",
+            "gt_type": "manual",
+            "expected_file": "bangla_english/p00.txt"
+          },
+          {
+            "case_id": "bangla_english",
+            "page": 1,
+            "src_path": "benchmark_data/bangla+english.pdf",
+            "gt_type": "manual",
+            "expected_file": "bangla_english/p01.txt"
+          },
+          {
+            "case_id": "scanned2",
+            "page": 0,
+            "src_path": "benchmark_data/scanned2( bangla+english).pdf",
+            "gt_type": "manual",
+            "expected_file": "scanned2/p00.txt"
+          }
+        ]
+      }
+    },
+    "root_test_pdfs": {
+      "path": ".",
+      "description": "Standalone repo-root test fixtures (not inside a corpus folder). chemistry-1.pdf and medical-question-2000.pdf are both flagged copyrighted/test-only in CLAUDE.md and are used by research/dump_raw.py.",
+      "totals": {
+        "file_count": 2,
+        "total_bytes": 36590182,
+        "by_extension": {
+          "pdf": 2
+        }
+      },
+      "documents": [
+        {
+          "relative_path": "chemistry-1.pdf",
+          "extension": "pdf",
+          "size_bytes": 27051718,
+          "kind": "pdf",
+          "page_count": 718,
+          "first_page_size_pt": {
+            "width": 502.6,
+            "height": 661.8
+          },
+          "page_size_uniform_across_document": false,
+          "embedded_images_page0": [
+            {
+              "width_px": 2550,
+              "height_px": 3300,
+              "xres": 72,
+              "yres": 72
+            },
+            {
+              "width_px": 932,
+              "height_px": 932,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        },
+        {
+          "relative_path": "medical-question-2000.pdf",
+          "extension": "pdf",
+          "size_bytes": 9538464,
+          "kind": "pdf",
+          "page_count": 7,
+          "first_page_size_pt": {
+            "width": 540.0,
+            "height": 8662.3
+          },
+          "page_size_uniform_across_document": false,
+          "embedded_images_page0": [
+            {
+              "width_px": 720,
+              "height_px": 12265,
+              "xres": 96,
+              "yres": 96
+            },
+            {
+              "width_px": 320,
+              "height_px": 138,
+              "xres": 96,
+              "yres": 96
+            }
+          ],
+          "embedded_images_page0_note": "sampled from page 0 only -- not exhaustive for multi-page documents; see page_count"
+        }
+      ]
+    }
+  }
+}
