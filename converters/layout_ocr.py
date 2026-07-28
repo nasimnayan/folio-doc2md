@@ -87,9 +87,21 @@ def process_page_image(
     ``region`` dict — ``{region_id, reading_order, label, bbox (full-page px),
     paddle_det_score}`` — identifying the LayoutDetection region it came from,
     with the word bbox translated from crop-relative back to full-page
-    coordinates. Only Tesseract-OCR'd regions (text/title/formula/table-grid
-    fallback) contribute tokens; img2table-parsed tables and cropped figures have
-    no per-word data to report.
+    coordinates.
+
+    **Table regions also contribute tokens in this mode.** A successfully parsed
+    table renders as a Markdown grid and has no per-word data of its own, which
+    used to leave every field inside a table with no token-level confidence or
+    bbox. When ``collect_tokens`` is set, such regions are additionally OCR'd
+    word-by-word purely to populate the token layer; those tokens carry
+    ``region.table_region_tokens_only = True``. This is **research-only and
+    output-neutral**: the markdown still uses the parsed table, ``counts`` is
+    unchanged, and the words are excluded from the confidence pool so ``conf``
+    (and result.json's ``mean_conf``) is byte-identical with the flag off or on.
+    It costs one extra Tesseract pass per table region, in research runs only.
+
+    Figure/diagram regions still emit no tokens — they are cropped and embedded
+    as images, hold no extractable field text, and are left as-is.
     """
     import numpy as np
 
@@ -138,6 +150,24 @@ def process_page_image(
             if table_md:
                 md_parts.append(table_md)
                 counts["table_count"] += 1
+                if collect_tokens:
+                    # Research-dump only. A parsed table yields a Markdown grid but no
+                    # per-word data, so any field inside it would have no token-level
+                    # confidence or bbox. Run the same Tesseract pass over the region
+                    # purely to populate the token layer.
+                    #
+                    # Deliberately does NOT touch md_parts, counts or page_confs: the
+                    # markdown keeps the (better) parsed table, table_count is unchanged,
+                    # and these words are kept out of the confidence mean so `conf` — and
+                    # therefore result.json's mean_conf — is identical whether or not
+                    # research-dump is on. The only difference is extra token records.
+                    _t, _c, tokens = _ocr(
+                        crop, lang, offset=crop_bbox[:2], id_start=token_counter
+                    )
+                    for t in tokens:
+                        t["region"] = {**region_info, "table_region_tokens_only": True}
+                    page_tokens.extend(tokens)
+                    token_counter += len(tokens)
             else:  # not a real grid -> fall back to plain text
                 text, confs, tokens = _ocr(crop, lang, offset=crop_bbox[:2], id_start=token_counter)
                 if text:

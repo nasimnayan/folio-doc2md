@@ -56,6 +56,12 @@ research/raw_dump/
 # scripts themselves (make_sample_research_dump.py, contentlist_producer.py).
 research/contentlist_samples/
 
+# research/bangla_sanity_check.py working state: per-(page x config) subprocess handoff
+# files and cropped figure regions (~1.3 MB, regenerable by re-running the pilot).
+# KEEP tracked: bangla_sanity_check.py (the script) and bangla_sanity_check.json
+# (the summary + every per-key record — the actual result).
+research/bangla_sanity_check_out/
+
 # research: local LLM virtualenv (multi-GB, machine-specific) — never commit.
 # (the generic `venv/` rule above does not match this directory name)
 research/venv-llm/

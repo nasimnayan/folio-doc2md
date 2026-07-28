@@ -107,3 +107,76 @@ Anything short of "all models fail a core capability" is handled by swap/fallbac
 | GPT-4o (anchor) |  |  |  |  |  |  |  |  | n/a |  |  |  |
 
 **Target:** ≥2 open backbones of different families passing C1–C3 (and C6 or its fallback) so the cross-model claim holds; GPT-4o as the frontier comparison anchor.
+
+---
+
+### 6.1 Phase-2 entry — 2026-07-28 — Qwen2.5-7B-Instruct (4-bit)
+
+*Appended, not a revision: nothing above this line was changed. Produced by
+`research/new_1/model_capability_check.py` (authored from §3 — no such script existed
+previously). Host: transformers 5.14.1, torch 2.11.0+cu128, RTX 5070 Laptop 7.96 GB,
+bitsandbytes NF4 + double-quant, bf16 compute.*
+
+| Model | C1 | C2 | C3 | C4 | C5 | C6 (Latin) | C6 (Bengali) | C7 | VRAM fit | Available+licensed | Verdict | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen2.5-7B-Instruct (4bit) | PASS | PASS | PASS | PASS | PASS | **TEST** (n=3 mini-probe) | **TEST** (n=3 mini-probe) | PASS | yes — **5.54 GB reserved / 5.34 GB allocated of 7.96 GB** | open weights, Apache-2.0 | keep | C6 unresolved; §3.4 micro-test still owed |
+
+**C6 is recorded as TEST, deliberately not as a rate.** The built-in probe is 6 fields
+(3 Latin / 3 Bengali), not the ~20–30 §3.4 specifies, and it is the load-bearing input to
+the §5.2 fallback decision. For the record the observed counts were 2/3 full-cover in each
+script, but **n=3 per script cannot decide the Bengali-vs-Latin gate** and must not be read
+as passing it. Note an earlier scoring criterion ("any reported token appears in the OCR
+context") returned a spurious 1.0/1.0 — it credited a case where the model reported the key
+label `['Membership','No.',':']` instead of the value `42395`. Scoring is now anchored to the
+gold **value**'s tokens. **The §3.4 micro-test remains owed.**
+
+#### Finding (a) — `output_scores` is post-processing; full-vocab entropy MUST use `output_logits`
+
+§3's snippet (line 50) derives entropy from `out.scores`. Those are the **processed**
+distributions — temperature, `top_k` and `top_p` have already been applied. Measured on this
+model while inheriting its shipped `generation_config`: **1 finite logit out of a 152,064
+vocabulary**. The doc's "exact, full vocab" entropy would therefore have been computed over a
+single surviving token and silently returned ≈0 — a degenerate measurement that would still
+have looked like a passing C2.
+
+**Required:** compute C1/C2 from `out.logits` (raw, pre-processing, full vocabulary), not
+`out.scores`. This is an implementation correction, not a design change: the quantity in
+TI 3.2.1 is unchanged. The runner reports both side by side so the gap stays visible.
+
+*Interaction with finding (b):* once sampling is overridden per (b), `out.scores` is no
+longer masked (152,064/152,064 finite). `out.logits` is still the correct source, because
+`out.scores` remains temperature-scaled — but the catastrophic masking above is specifically
+a consequence of the shipped decoding defaults.
+
+#### Finding (b) — Qwen's shipped `generation_config` collapses sampling diversity
+
+`Qwen/Qwen2.5-7B-Instruct` ships `do_sample=True, temperature=0.7, top_p=0.8, top_k=20,
+repetition_penalty=1.05`. Inheriting these truncates the sampling pool to ~3 of 152,064
+tokens, so nominally independent draws collide. Measured on a high-entropy prompt
+(1.34 nats, so variation was genuinely available):
+
+| Sampling settings | seed 1234 | seed 1235 | seed 1236 | finite logits |
+|---|---|---|---|---|
+| shipped defaults (top_p=0.8, top_k=20) | `Liangfu` | `Liangfu` | `Zhang` | 3 |
+| override (top_p=1.0, top_k=0) | `Vossenfeldt` | `Liangfu` | `Zhang` | 152,064 |
+
+**Required:** all sampling that feeds task-independent signals must override to
+`top_p=1.0, top_k=0`. Without it, **TI 3.2.2 (value self-consistency) and TI 3.2.3 (semantic
+entropy) would be computed over near-duplicate samples** and would understate uncertainty —
+a silent validity failure, not a crash. C3 passes only with the override applied.
+
+#### Ancillary — C1/C2 dynamic range
+
+C1/C2 PASS establishes the quantities are **reachable**, not that they discriminate. On an
+easy extraction the model is effectively deterministic (mean full-vocab entropy **0.0001**
+nats). On a deliberately ambiguous OCR-repair probe (`'1S,4O8.5O'` → `15,408.50`) entropy
+rises to **0.0177** mean / **0.0912** max — ~180× more range, confirming the signal moves.
+Even so the absolute values stay low: this backbone remains highly confident on genuinely
+ambiguous input, which is itself relevant to the calibration question and should be
+re-measured on real degraded pages rather than synthetic prompts.
+
+#### Not established here
+
+VRAM fit is confirmed at 4-bit, but **quantization can perturb logprobs** (§3 hardware note)
+and that perturbation was **not** quantified — no fp16 comparison was run. Bengali extraction
+quality was not assessed. Both remain open for this backbone.
