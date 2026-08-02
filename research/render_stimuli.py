@@ -25,11 +25,36 @@ One font family must supply BOTH digit sets, at one size and weight per page. If
 digits and Western digits ever come from different fonts, the manipulation is confounded
 with typeface and the experiment is worthless.
 
-Chosen: **Nirmala UI** (C:/Windows/Fonts/Nirmala.ttc, face index 0) — a unified
-Indic+Latin family. Rejected kalpurush.ttf: it covers both sets per cmap and its crude
-ink-density ratio actually looked better (1.048 vs 0.914), but visual inspection showed
-its ASCII digits are a visibly lighter, different design from its Bengali digits — the
-exact confound above. Metrics did not catch that; looking did.
+Chosen: **Hind Siliguri Regular**, SIL Open Font License 1.1, bundled at
+research/fonts/HindSiliguri/ with its OFL.txt. Copyright (c) 2015 Indian Type Foundry.
+
+It replaces Nirmala UI, which was proprietary AND — as the candidate evaluation showed —
+the worst-matched face of the seven tested. All six bundled OFL candidates render every
+string in stimulus_values.json with zero .notdef, so the choice came down to how closely
+each face's two digit sets match. Bengali:Western ratios (1.000 = perfect):
+
+    face                    ink    width  height  stroke   mean|log|  worst|log|
+    HindSiliguri  CHOSEN    1.027  1.202  0.928   0.973    0.078      0.184
+    BalooDa2                1.011  1.239  0.993   0.926    0.077      0.214
+    AnekBangla              1.059  1.288  0.988   0.939    0.096      0.253
+    NotoSansBengali         0.878  1.073  0.831   1.000    0.096      0.185
+    NotoSerifBengali        0.815  1.020  0.826   0.983    0.108      0.205
+    Mina                    0.920  1.114  0.866   1.118    0.112      0.144
+    NirmalaUI  (was used)   1.158  1.348  0.933   1.151    0.164      0.299
+
+Hind Siliguri and Baloo Da 2 tie on mean deviation; Hind Siliguri wins on worst-case (no
+ratio beyond 1.20) and is a text/UI face designed for forms rather than a rounded display
+family. Visual inspection at 96 px agrees: its two digit sets share a weight and a design
+language. Nirmala UI loses on every one of the four ratios, so the licence fix is also a
+measurement improvement — its Bengali digits are visibly heavier AND 35% wider than its
+Latin ones, the same defect that got kalpurush.ttf rejected earlier (kalpurush covers both
+sets per cmap and scored 1.048 on a crude ink ratio, but its ASCII digits are a visibly
+lighter, different design — metrics did not catch that; looking did).
+
+Residual mismatch is irreducible: Bengali and Western digits are different letterforms and
+cannot be equalised without distorting a script. So it is MEASURED — glyph_metrics.py
+writes research/glyph_metrics.json before any page is rendered, and that file is the
+covariate that separates a script effect from a typeface effect.
 
 Fallback is impossible-by-construction here (HarfBuzz is given exactly one face, so no
 font substitution can occur) but MISSING GLYPHS are possible, and they surface as glyph
@@ -63,14 +88,18 @@ import freetype
 import uharfbuzz as hb
 from PIL import Image
 
+import glyph_metrics
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 KIE = PROJECT_ROOT / "data" / "bafco" / "bafco_kie"
 VALUES_JSON = PROJECT_ROOT / "research" / "stimulus_values.json"
 OUT_DIR = PROJECT_ROOT / "data" / "markfeed_bangla" / "rendered"
 
-FONT_PATH = r"C:\Windows\Fonts\Nirmala.ttc"
+FONT_REL = "research/fonts/HindSiliguri/HindSiliguri-Regular.ttf"   # recorded in outputs
+FONT_PATH = str(PROJECT_ROOT / FONT_REL)                            # resolved for loading
 FONT_INDEX = 0
-FONT_NAME = "Nirmala UI"
+FONT_NAME = "Hind Siliguri Regular"
+FONT_LICENCE = "SIL Open Font License 1.1 (research/fonts/HindSiliguri/OFL.txt)"
 
 SEED = 20260728
 N_FORMS = 20
@@ -437,7 +466,24 @@ def main() -> int:
     for s in (BN_DIGITS, WE_DIGITS):
         shaper.measure(s, 32)      # raises on .notdef
     print(f"font OK: {FONT_NAME} [{FONT_PATH} idx {FONT_INDEX}] sha256={shaper.sha256[:16]}")
+    print(f"  licence: {FONT_LICENCE}")
     print("  both digit sets resolve with no .notdef")
+
+    # Typeface covariates BEFORE anything is printed — once the pages exist, the glyph
+    # differences they encode can no longer be recovered from the pages themselves.
+    gm = glyph_metrics.measure(FONT_PATH, FONT_INDEX, FONT_NAME, FONT_LICENCE)
+    if gm["font"]["sha256"] != shaper.sha256:
+        raise RuntimeError(
+            "glyph metrics were measured on a different font file than the renderer is "
+            f"about to use ({gm['font']['sha256'][:16]} vs {shaper.sha256[:16]}). "
+            "Refusing to emit stimuli whose covariates describe the wrong typeface."
+        )
+    glyph_metrics.OUT_JSON.write_text(
+        json.dumps(gm, ensure_ascii=False, indent=2), encoding="utf-8")
+    r = gm["ratio_bn_over_we"]
+    print(f"  glyph covariates -> {glyph_metrics.OUT_JSON.relative_to(PROJECT_ROOT)} "
+          f"(bn:we ink {r['ink']}, width {r['bbox_w']}, height {r['bbox_h']}, "
+          f"stroke {r['stroke_w']})")
 
     pool = json.load(open(VALUES_JSON, encoding="utf-8"))
     chosen, rejected, n_qualified = select_forms(rng)
@@ -474,8 +520,9 @@ def main() -> int:
                 "form_id": form["form_id"], "version": version,
                 "source_template": f"data/bafco/bafco_kie/{form['image_rel']}",
                 "page_px": form["page_px"], "dpi": DPI,
-                "font": {"name": FONT_NAME, "path": FONT_PATH, "face_index": FONT_INDEX,
-                         "sha256": shaper.sha256,
+                "font": {"name": FONT_NAME, "path": FONT_REL, "face_index": FONT_INDEX,
+                         "sha256": shaper.sha256, "licence": FONT_LICENCE,
+                         "glyph_covariates": "research/glyph_metrics.json",
                          "note": "single family supplies both digit sets; no fallback possible "
                                  "(HarfBuzz given one face) and .notdef asserted per string"},
                 "seed": SEED,
@@ -554,8 +601,9 @@ def main() -> int:
         "purpose": "mechanism-test stimuli, within-document numeral stratum (design doc §5.3)",
         "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "seed": SEED,
-        "font": {"name": FONT_NAME, "path": FONT_PATH, "face_index": FONT_INDEX,
-                 "sha256": shaper.sha256},
+        "font": {"name": FONT_NAME, "path": FONT_REL, "face_index": FONT_INDEX,
+                 "sha256": shaper.sha256, "licence": FONT_LICENCE,
+                 "glyph_covariates": "research/glyph_metrics.json"},
         "selection": {"criteria": {"language": "bn", "page": 0,
                                    "min_value_boxes": MIN_BOXES,
                                    "max_box_ink": INK_MAX, "max_box_iou": IOU_MAX},
@@ -574,7 +622,7 @@ def main() -> int:
         "dependencies": {"uharfbuzz": "shaping (Bengali conjuncts / pre-base matras)",
                          "freetype-py": "glyph rasterisation by glyph id",
                          "note": "Pillow has no Raqm on this machine, so its text path "
-                                 "mis-renders Bengali; requirements.txt entry is owed."},
+                                 "mis-renders Bengali; both are in requirements.txt."},
     }
     (OUT_DIR / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")

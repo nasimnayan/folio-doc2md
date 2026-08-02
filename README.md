@@ -23,6 +23,41 @@ has first-class support for **Bengali + English** scanned books.
 > Best for digitising scanned textbooks and documents where you need the text out,
 > want to keep tables/figures, and need to *verify* OCR quality page by page.
 
+## 🔬 This checkout is research-only
+
+**This working copy is the research fork.** It backs Paper 1, *The Transferability of Trust
+Signals* (see [`research/`](research/)). **The commercial MarkFeed codebase lives
+elsewhere**, and the two must not be merged casually — this copy carries third-party
+research corpora and artifacts derived from them, under licences the product cannot
+inherit.
+
+`data/` holds third-party corpora, each under its own licence, each fetched from its own
+source. **They are gitignored and are not redistributed through this repository** — see
+[`data/ACQUIRE_DATASETS.md`](data/ACQUIRE_DATASETS.md) to obtain them and
+[`data/DATA_CARD.md`](data/DATA_CARD.md) for the verified per-dataset terms.
+
+| Corpus | Licence | Note |
+|---|---|---|
+| **BaFCo** | **CC-BY-NC-4.0** (dataset; code MIT) | **Non-commercial only**, attribution required |
+| **CORD** | CC-BY-4.0 | Attribution required; commercial use permitted |
+| **DocILE** | Per its access terms | Terms sit inside an access-request flow that is **not yet complete** — treat as unverified; do not redistribute |
+
+> ⚠️ **BaFCo is CC-BY-NC. Nothing derived from BaFCo may be copied into the commercial
+> MarkFeed codebase** — not the images, not the annotations, not the rendered stimuli built
+> on BaFCo template pixels (`data/markfeed_bangla/rendered/`), and not any model or
+> artifact produced from them. Research outputs here that quote BaFCo annotations as
+> evidence (e.g. `research/bangla_sanity_check.json`, which carries gold key text and boxes
+> for 467 key regions) stay in this fork.
+
+**BaFCo attribution**, as CC-BY-NC requires: Mausul Azad et al., *"BaFCo: A Document
+Understanding Benchmark for Complex Bangla Form Comprehension"*, ECCV 2026,
+[arXiv:2607.05614](https://arxiv.org/abs/2607.05614), Hugging Face `Mausul/bafco`, licensed
+CC-BY-NC-4.0. Its limits as a gold-value source are recorded in
+[`research/Docs/paper1_deviation_log.md`](research/Docs/paper1_deviation_log.md) (DEV-01).
+
+Bundled Bengali typefaces under [`research/fonts/`](research/fonts/) are SIL OFL 1.1, each
+directory carrying its own `OFL.txt`.
+
 ## ✨ Features
 
 - **Three inputs:** scanned PDF (OCR), digital/text PDF, and DOCX.

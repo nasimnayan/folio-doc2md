@@ -1,0 +1,285 @@
+{
+  "_README": "Typeface covariates for the numeral stratum. Bengali and Western digits are different letterforms, so they cannot be made identical inside one face; these are the residual differences, measured so analysis can separate a script effect from a typeface effect. ratio_bn_over_we = 1.0 would mean perfectly matched.",
+  "measured_utc": "2026-08-02T09:07:46+00:00",
+  "generator": "research/glyph_metrics.py",
+  "font": {
+    "name": "Hind Siliguri Regular",
+    "path": "F:\\Nayan_Home\\Research\\Research\\paper1\\Product_Tools\\MarkFeed2.0\\research\\fonts\\HindSiliguri\\HindSiliguri-Regular.ttf",
+    "face_index": 0,
+    "sha256": "45071a7da902a74877f432722f525d00502d61aef71fca4cab3da8a23156c33d",
+    "licence": "SIL Open Font License 1.1 (research/fonts/HindSiliguri/OFL.txt)"
+  },
+  "em_px": 64,
+  "method": {
+    "ink": "coverage-weighted ink area (sum of the 8-bit alpha bitmap / 255), so antialiased edges count as partial ink; normalised by em^2",
+    "bbox": "ink bounding box from the rasterised glyph, NOT the advance width",
+    "stroke_w": "median contiguous ink run length (binarised at alpha>=128), horizontal and vertical runs pooled",
+    "why_not_advance": "advance width includes side bearings, which are spacing decisions rather than properties of the mark itself"
+  },
+  "set_means": {
+    "bengali": {
+      "ink_per_em2": 0.109217,
+      "bbox_w_per_em": 0.510938,
+      "bbox_h_per_em": 0.625,
+      "stroke_w_per_em": 0.083594
+    },
+    "western": {
+      "ink_per_em2": 0.106295,
+      "bbox_w_per_em": 0.425,
+      "bbox_h_per_em": 0.673438,
+      "stroke_w_per_em": 0.085938
+    }
+  },
+  "ratio_bn_over_we": {
+    "ink": 1.0275,
+    "bbox_w": 1.2022,
+    "bbox_h": 0.9281,
+    "stroke_w": 0.9727
+  },
+  "digits": {
+    "bengali": {
+      "০": {
+        "glyph_id": 366,
+        "ink_px": 368.063,
+        "ink_per_em2": 0.089859,
+        "bbox_w_px": 31,
+        "bbox_h_px": 30,
+        "bbox_w_per_em": 0.484375,
+        "bbox_h_per_em": 0.46875,
+        "stroke_w_px": 5.0,
+        "stroke_w_per_em": 0.078125,
+        "advance_px": 37.0
+      },
+      "১": {
+        "glyph_id": 367,
+        "ink_px": 283.149,
+        "ink_per_em2": 0.069128,
+        "bbox_w_px": 24,
+        "bbox_h_px": 36,
+        "bbox_w_per_em": 0.375,
+        "bbox_h_per_em": 0.5625,
+        "stroke_w_px": 5.5,
+        "stroke_w_per_em": 0.085938,
+        "advance_px": 32.0
+      },
+      "২": {
+        "glyph_id": 368,
+        "ink_px": 356.871,
+        "ink_per_em2": 0.087127,
+        "bbox_w_px": 26,
+        "bbox_h_px": 46,
+        "bbox_w_per_em": 0.40625,
+        "bbox_h_per_em": 0.71875,
+        "stroke_w_px": 6.0,
+        "stroke_w_per_em": 0.09375,
+        "advance_px": 31.0
+      },
+      "৩": {
+        "glyph_id": 369,
+        "ink_px": 480.6,
+        "ink_per_em2": 0.117334,
+        "bbox_w_px": 36,
+        "bbox_h_px": 35,
+        "bbox_w_per_em": 0.5625,
+        "bbox_h_per_em": 0.546875,
+        "stroke_w_px": 5.0,
+        "stroke_w_per_em": 0.078125,
+        "advance_px": 42.0
+      },
+      "৪": {
+        "glyph_id": 370,
+        "ink_px": 539.769,
+        "ink_per_em2": 0.131779,
+        "bbox_w_px": 29,
+        "bbox_h_px": 43,
+        "bbox_w_per_em": 0.453125,
+        "bbox_h_per_em": 0.671875,
+        "stroke_w_px": 6.0,
+        "stroke_w_per_em": 0.09375,
+        "advance_px": 33.0
+      },
+      "৫": {
+        "glyph_id": 371,
+        "ink_px": 516.235,
+        "ink_per_em2": 0.126034,
+        "bbox_w_px": 34,
+        "bbox_h_px": 43,
+        "bbox_w_per_em": 0.53125,
+        "bbox_h_per_em": 0.671875,
+        "stroke_w_px": 6.0,
+        "stroke_w_per_em": 0.09375,
+        "advance_px": 37.0
+      },
+      "৬": {
+        "glyph_id": 372,
+        "ink_px": 473.337,
+        "ink_per_em2": 0.115561,
+        "bbox_w_px": 36,
+        "bbox_h_px": 41,
+        "bbox_w_per_em": 0.5625,
+        "bbox_h_per_em": 0.640625,
+        "stroke_w_px": 5.0,
+        "stroke_w_per_em": 0.078125,
+        "advance_px": 42.0
+      },
+      "৭": {
+        "glyph_id": 373,
+        "ink_px": 440.286,
+        "ink_per_em2": 0.107492,
+        "bbox_w_px": 33,
+        "bbox_h_px": 43,
+        "bbox_w_per_em": 0.515625,
+        "bbox_h_per_em": 0.671875,
+        "stroke_w_px": 5.0,
+        "stroke_w_per_em": 0.078125,
+        "advance_px": 35.0
+      },
+      "৮": {
+        "glyph_id": 374,
+        "ink_px": 515.035,
+        "ink_per_em2": 0.125741,
+        "bbox_w_px": 42,
+        "bbox_h_px": 43,
+        "bbox_w_per_em": 0.65625,
+        "bbox_h_per_em": 0.671875,
+        "stroke_w_px": 5.0,
+        "stroke_w_per_em": 0.078125,
+        "advance_px": 44.0
+      },
+      "৯": {
+        "glyph_id": 375,
+        "ink_px": 500.184,
+        "ink_per_em2": 0.122115,
+        "bbox_w_px": 36,
+        "bbox_h_px": 40,
+        "bbox_w_per_em": 0.5625,
+        "bbox_h_per_em": 0.625,
+        "stroke_w_px": 5.0,
+        "stroke_w_per_em": 0.078125,
+        "advance_px": 41.0
+      }
+    },
+    "western": {
+      "0": {
+        "glyph_id": 19,
+        "ink_px": 501.722,
+        "ink_per_em2": 0.122491,
+        "bbox_w_px": 31,
+        "bbox_h_px": 44,
+        "bbox_w_per_em": 0.484375,
+        "bbox_h_per_em": 0.6875,
+        "stroke_w_px": 6.0,
+        "stroke_w_per_em": 0.09375,
+        "advance_px": 35.0
+      },
+      "1": {
+        "glyph_id": 20,
+        "ink_px": 264.467,
+        "ink_per_em2": 0.064567,
+        "bbox_w_px": 15,
+        "bbox_h_px": 42,
+        "bbox_w_per_em": 0.234375,
+        "bbox_h_per_em": 0.65625,
+        "stroke_w_px": 5.0,
+        "stroke_w_per_em": 0.078125,
+        "advance_px": 21.0
+      },
+      "2": {
+        "glyph_id": 21,
+        "ink_px": 403.125,
+        "ink_per_em2": 0.098419,
+        "bbox_w_px": 27,
+        "bbox_h_px": 43,
+        "bbox_w_per_em": 0.421875,
+        "bbox_h_per_em": 0.671875,
+        "stroke_w_px": 6.0,
+        "stroke_w_per_em": 0.09375,
+        "advance_px": 32.0
+      },
+      "3": {
+        "glyph_id": 22,
+        "ink_px": 390.965,
+        "ink_per_em2": 0.09545,
+        "bbox_w_px": 25,
+        "bbox_h_px": 43,
+        "bbox_w_per_em": 0.390625,
+        "bbox_h_per_em": 0.671875,
+        "stroke_w_px": 5.0,
+        "stroke_w_per_em": 0.078125,
+        "advance_px": 30.0
+      },
+      "4": {
+        "glyph_id": 23,
+        "ink_px": 459.965,
+        "ink_per_em2": 0.112296,
+        "bbox_w_px": 32,
+        "bbox_h_px": 42,
+        "bbox_w_per_em": 0.5,
+        "bbox_h_per_em": 0.65625,
+        "stroke_w_px": 5.0,
+        "stroke_w_per_em": 0.078125,
+        "advance_px": 35.0
+      },
+      "5": {
+        "glyph_id": 24,
+        "ink_px": 433.514,
+        "ink_per_em2": 0.105838,
+        "bbox_w_px": 27,
+        "bbox_h_px": 43,
+        "bbox_w_per_em": 0.421875,
+        "bbox_h_per_em": 0.671875,
+        "stroke_w_px": 5.0,
+        "stroke_w_per_em": 0.078125,
+        "advance_px": 33.0
+      },
+      "6": {
+        "glyph_id": 25,
+        "ink_px": 512.573,
+        "ink_per_em2": 0.12514,
+        "bbox_w_px": 29,
+        "bbox_h_px": 44,
+        "bbox_w_per_em": 0.453125,
+        "bbox_h_per_em": 0.6875,
+        "stroke_w_px": 6.0,
+        "stroke_w_per_em": 0.09375,
+        "advance_px": 34.0
+      },
+      "7": {
+        "glyph_id": 26,
+        "ink_px": 324.647,
+        "ink_per_em2": 0.07926,
+        "bbox_w_px": 29,
+        "bbox_h_px": 42,
+        "bbox_w_per_em": 0.453125,
+        "bbox_h_per_em": 0.65625,
+        "stroke_w_px": 5.0,
+        "stroke_w_per_em": 0.078125,
+        "advance_px": 29.0
+      },
+      "8": {
+        "glyph_id": 27,
+        "ink_px": 561.808,
+        "ink_per_em2": 0.13716,
+        "bbox_w_px": 29,
+        "bbox_h_px": 44,
+        "bbox_w_per_em": 0.453125,
+        "bbox_h_per_em": 0.6875,
+        "stroke_w_px": 6.0,
+        "stroke_w_per_em": 0.09375,
+        "advance_px": 34.0
+      },
+      "9": {
+        "glyph_id": 28,
+        "ink_px": 501.071,
+        "ink_per_em2": 0.122332,
+        "bbox_w_px": 28,
+        "bbox_h_px": 44,
+        "bbox_w_per_em": 0.4375,
+        "bbox_h_per_em": 0.6875,
+        "stroke_w_px": 6.0,
+        "stroke_w_per_em": 0.09375,
+        "advance_px": 32.0
+      }
+    }
+  }
+}
