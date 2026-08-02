@@ -1,0 +1,156 @@
+{
+  "_README": "Hand-curated field-type assignments for the 20 BaFCo bn templates selected by render_stimuli.select_forms(). This REPLACES the keyword classifier (render_stimuli.classify_field), which substring-matched Bengali hint words and produced semantically wrong fills - most visibly 'সন্তানদের নাম' (children's NAMES) typed as a date because the year hint 'সন' matches inside 'সন্তানদের', and 'ব্যাংকের শাখার নাম' (bank branch NAME) typed as a numeric account number. Keys are (form_id -> field_index) exactly as produced by select_forms with SEED=20260728; that selection depends only on ink/IoU filtering, not on the font, and was re-verified stable after the font change. Every value must name a pool in stimulus_values.json, or be the sentinel 'skip'.",
+  "_curated": "2026-08-02",
+  "_curated_against": "select_forms(random.Random(20260728)) -> 20 forms of 70 qualified: [85, 79, 208, 40, 56, 103, 413, 102, 354, 614, 63, 155, 420, 438, 23, 821, 71, 119, 131, 132]",
+  "_skip_semantics": "'skip' marks a box that is not a fill-in at all - a signature/seal block, a printed instruction, or a footnote. Those boxes are left untouched rather than filled with a nonsense value, and are excluded from the field list and the ground truth.",
+  "_numeric_note": "A type is numeric iff it lives under stimulus_values.json 'numeric'. Only numeric fields carry the numeral-system manipulation; non-numeric values render byte-identically in versions A and B. Non-numeric pool values must stay digit-free (numbers spelled out, e.g. 'বাড়ি নং সাত') so that no unmanipulated digits appear on the page.",
+  "_mixed_label_policy": "Some BaFCo keys ask two things at once (e.g. 'পদবী ও এমপ্লয়ী নং' = designation AND employee number). One box cannot plausibly hold both, so the map assigns the field's primary role and that choice is recorded here rather than left implicit.",
+
+  "map": {
+    "85": {
+      "0": "person_name", "1": "father_name", "2": "roll_no", "3": "reg_no",
+      "4": "org_name", "5": "org_name", "6": "code_no",
+      "7": "subject", "8": "subject", "9": "subject", "10": "subject",
+      "11": "subject", "12": "subject", "13": "subject",
+      "14": "bank_branch", "15": "amount", "16": "reg_no", "17": "date",
+      "18": "village", "19": "post_office", "20": "district", "21": "district",
+      "22": "phone", "23": "skip", "24": "person_name"
+    },
+    "79": {
+      "0": "dept_name", "1": "person_name", "2": "designation", "3": "employment_status",
+      "4": "date", "5": "reg_no",
+      "6": "person_name", "7": "person_name", "8": "person_name", "9": "person_name",
+      "10": "org_name", "11": "count", "12": "date", "13": "person_name",
+      "14": "marital_status", "15": "class_grade", "16": "class_grade",
+      "17": "year", "18": "amount",
+      "19": "skip", "20": "skip", "21": "skip"
+    },
+    "208": {
+      "0": "person_name", "1": "village", "2": "roll_no", "3": "roll_no",
+      "4": "post_office", "5": "district", "6": "district", "7": "business_type",
+      "8": "tin_no", "9": "phone",
+      "10": "remark_text", "11": "remark_text", "12": "remark_text", "13": "remark_text",
+      "14": "village", "15": "roll_no", "16": "roll_no",
+      "17": "village", "18": "roll_no", "19": "post_office",
+      "20": "district", "21": "district"
+    },
+    "40": {
+      "0": "org_name", "1": "address", "2": "year", "3": "purpose_text",
+      "4": "purpose_text", "5": "count_large", "6": "count_large", "7": "yes_no",
+      "8": "count_large", "9": "person_name", "10": "designation", "11": "address",
+      "12": "phone", "13": "date",
+      "14": "income_source", "15": "income_source", "16": "income_source",
+      "17": "person_name", "18": "qualification", "19": "yes_no", "20": "reg_no"
+    },
+    "56": {
+      "0": "eiin", "1": "org_name", "2": "district", "3": "district", "4": "district",
+      "5": "person_name", "6": "landline", "7": "phone", "8": "institution",
+      "9": "person_name", "10": "father_name", "11": "national_id", "12": "mother_name",
+      "13": "year", "14": "board_univ", "15": "birth_reg_no", "16": "class_grade",
+      "17": "roll_no", "18": "subject", "19": "code_no"
+    },
+    "103": {
+      "0": "org_name", "1": "person_name", "2": "ownership_type", "3": "ownership_type",
+      "4": "village", "5": "village", "6": "village",
+      "7": "district", "8": "district", "9": "district",
+      "10": "year", "11": "father_name", "12": "mother_name",
+      "13": "village", "14": "post_office",
+      "15": "district", "16": "district", "17": "district",
+      "18": "phone", "19": "farming_method"
+    },
+    "413": {
+      "0": "roll_no", "1": "person_name", "2": "father_name", "3": "mother_name",
+      "4": "roll_no", "5": "roll_no", "6": "village", "7": "village",
+      "8": "roll_no", "9": "roll_no", "10": "post_office", "11": "post_office",
+      "12": "district", "13": "district", "14": "district", "15": "phone",
+      "16": "person_name", "17": "address", "18": "phone", "19": "birth_reg_no"
+    },
+    "102": {
+      "0": "course_name", "1": "person_name", "2": "father_name", "3": "mother_name",
+      "4": "post_office", "5": "district", "6": "district", "7": "village",
+      "8": "post_office", "9": "district", "10": "district",
+      "11": "national_id", "12": "date", "13": "phone",
+      "14": "nationality", "15": "religion", "16": "qualification",
+      "17": "experience_text", "18": "date"
+    },
+    "354": {
+      "0": "amount", "1": "roll_no", "2": "org_name", "3": "address",
+      "4": "person_name", "5": "address", "6": "address", "7": "yes_no",
+      "8": "purpose_text", "9": "purpose_text", "10": "yes_no", "11": "purpose_text",
+      "12": "yes_no", "13": "yes_no", "14": "tin_no", "15": "tin_no",
+      "16": "yes_no", "17": "class_category", "18": "date"
+    },
+    "614": {
+      "0": "purpose_text", "1": "amount", "2": "account_no", "3": "amount",
+      "4": "yes_no", "5": "yes_no", "6": "date", "7": "count", "8": "count",
+      "9": "yes_no", "10": "date", "11": "date", "12": "district", "13": "date",
+      "14": "person_name", "15": "designation", "16": "address", "17": "landline",
+      "18": "designation"
+    },
+    "63": {
+      "0": "person_name", "1": "roll_no", "2": "designation", "3": "dept_name",
+      "4": "person_name", "5": "date", "6": "marital_status", "7": "class_grade",
+      "8": "year", "9": "amount", "10": "dept_name", "11": "year", "12": "date",
+      "13": "institution", "14": "year", "15": "subject", "16": "gpa", "17": "date"
+    },
+    "155": {
+      "0": "amount_words", "1": "person_name", "2": "occupation", "3": "address",
+      "4": "age", "5": "mother_name", "6": "father_name", "7": "address",
+      "8": "village", "9": "purpose_text", "10": "land_use", "11": "land_use",
+      "12": "yes_no", "13": "landline", "14": "phone",
+      "15": "district", "16": "district", "17": "date"
+    },
+    "420": {
+      "0": "amount", "1": "roll_no", "2": "person_name", "3": "father_name",
+      "4": "roll_no", "5": "road_name", "6": "quantity", "7": "quantity",
+      "8": "quantity", "9": "quantity", "10": "yes_no", "11": "date",
+      "12": "remark_text", "13": "quantity", "14": "quantity", "15": "quantity",
+      "16": "amount", "17": "yes_no"
+    },
+    "438": {
+      "0": "roll_no", "1": "roll_no", "2": "date", "3": "person_name",
+      "4": "road_name", "5": "roll_no", "6": "road_name", "7": "roll_no",
+      "8": "share_type", "9": "purpose_text",
+      "10": "reg_no", "11": "reg_no", "12": "reg_no", "13": "reg_no",
+      "14": "reg_no", "15": "reg_no", "16": "reg_no", "17": "date"
+    },
+    "23": {
+      "0": "roll_no", "1": "reg_no", "2": "course_name", "3": "person_name",
+      "4": "father_name", "5": "mother_name", "6": "occupation", "7": "address",
+      "8": "address", "9": "phone", "10": "nationality", "11": "date",
+      "12": "person_name", "13": "qualification", "14": "amount",
+      "15": "social_handle", "16": "email"
+    },
+    "821": {
+      "0": "org_name", "1": "reg_no", "2": "address", "3": "person_name",
+      "4": "father_name", "5": "mother_name", "6": "address", "7": "address",
+      "8": "business_type", "9": "fish_species", "10": "country_name",
+      "11": "product_form", "12": "org_name", "13": "quantity",
+      "14": "person_name", "15": "designation", "16": "phone"
+    },
+    "71": {
+      "0": "roll_no", "1": "reg_no", "2": "father_name", "3": "mother_name",
+      "4": "nationality", "5": "village", "6": "post_office", "7": "district",
+      "8": "district", "9": "village", "10": "district", "11": "post_office",
+      "12": "district", "13": "date", "14": "district", "15": "qualification"
+    },
+    "119": {
+      "0": "person_name", "1": "designation", "2": "dept_name", "3": "purpose_text",
+      "4": "district", "5": "district", "6": "time_of_day", "7": "vehicle_type",
+      "8": "reg_no", "9": "person_name", "10": "quantity", "11": "time_of_day",
+      "12": "time_of_day", "13": "count", "14": "person_name", "15": "designation"
+    },
+    "131": {
+      "0": "person_name", "1": "designation", "2": "org_name", "3": "national_id",
+      "4": "email", "5": "phone", "6": "father_name", "7": "org_name",
+      "8": "district", "9": "count", "10": "count", "11": "date", "12": "date",
+      "13": "count", "14": "person_name", "15": "date"
+    },
+    "132": {
+      "0": "roll_no", "1": "road_name", "2": "road_name", "3": "road_name",
+      "4": "block_name", "5": "roll_no", "6": "roll_no", "7": "roll_no",
+      "8": "reg_no", "9": "date", "10": "phone", "11": "landline", "12": "email",
+      "13": "address", "14": "person_name", "15": "person_name"
+    }
+  }
+}
