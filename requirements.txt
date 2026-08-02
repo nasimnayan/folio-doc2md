@@ -24,3 +24,18 @@ img2table
 paddleocr
 paddlepaddle
 paddlex[ocr]
+
+# OCR benchmark suite (benchmark/) — CER/WER scoring + peak-memory sampling
+jiwer
+psutil
+
+# Paper 1 research scripts (research/) — content_list schema validation
+jsonschema
+
+# Paper 1 mechanism-test stimulus generator (research/render_stimuli.py).
+# Bengali needs complex text shaping (pre-base i-matras reorder, conjuncts need GSUB) and
+# Pillow's text path only does that when built with Raqm — which this environment's Pillow
+# is not (PIL.features.check("raqm") is False), so it renders রফিকুল as রফকিুল. We shape
+# with HarfBuzz and rasterise glyph-by-glyph with FreeType instead.
+uharfbuzz
+freetype-py

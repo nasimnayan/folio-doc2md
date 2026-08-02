@@ -1,0 +1,81 @@
+{
+  "_README": "Fixed, committed value pool for the Paper 1 mechanism-test stimuli (design doc §5.3). ALL VALUES ARE INVENTED. No real person's data appears here: names are constructed from common Bengali given/family name components, addresses use plausible but non-existent house/road numbers, and every ID/phone/account number is fabricated and does not correspond to any real record. Numeric values are stored ONCE in digit-neutral canonical form (ASCII digits) so the identical value can be emitted in either numeral system by digit substitution alone - this is what makes the A/B counterbalancing exact.",
+  "_digit_neutral_note": "Canonical numerics use ASCII 0-9. Rendering in Bengali maps 0-9 -> U+09E6..U+09EF. Separators (, . / -) and Bengali unit words are numeral-system-invariant and are NOT translated.",
+  "_schema": {
+    "non_numeric": "type -> list[str]; rendered byte-identically in versions A and B",
+    "numeric": "type -> list[str]; canonical ASCII-digit form, emitted in bn or we per assignment"
+  },
+  "non_numeric": {
+    "person_name": [
+      "আলভী সরকার",
+      "মোঃ রফিকুল ইসলাম",
+      "সুমাইয়া করিম",
+      "তানভীর আহমেদ",
+      "নুসরাত জাহান",
+      "মোসাঃ ফাতেমা বেগম",
+      "আব্দুল কালাম",
+      "শারমিন আক্তার",
+      "মাহিয়া সুলতানা",
+      "ইমরান হোসেন",
+      "রুবিনা খাতুন",
+      "সাজিদ রহমান"
+    ],
+    "father_name": [
+      "এনামুল হক সরকার",
+      "মোঃ আবুল হোসেন",
+      "আব্দুল লতিফ",
+      "শাহাদাত হোসেন",
+      "নজরুল ইসলাম",
+      "মোঃ সিরাজুল হক",
+      "হুমায়ুন করিম",
+      "আনোয়ার হোসেন"
+    ],
+    "mother_name": [
+      "শাহনাজ আক্তার",
+      "রাহেলা বেগম",
+      "দিলারা খাতুন",
+      "মমতাজ বেগম",
+      "সুফিয়া কামাল",
+      "রোকসানা পারভীন"
+    ],
+    "address": [
+      "গ্রামঃ মালিগাঁও, ডাকঘরঃ চান্দপুর",
+      "বাড়ি নং সাত, রোড নং নয়, উত্তরা, ঢাকা",
+      "দক্ষিণ পাড়া, সাভার, ঢাকা",
+      "মহল্লাঃ পূর্ব বাজার, বগুড়া",
+      "গ্রামঃ কোলা, উপজেলাঃ দাউদকান্দি",
+      "সেক্টর তিন, মিরপুর, ঢাকা"
+    ],
+    "district": ["কুমিল্লা", "ঢাকা", "রাজশাহী", "খুলনা", "সিলেট", "বরিশাল", "রংপুর", "ময়মনসিংহ"],
+    "occupation": ["শিক্ষক", "কৃষক", "ব্যবসায়ী", "সরকারি চাকরিজীবী", "গৃহিণী", "প্রকৌশলী"],
+    "designation": ["সহকারী পরিচালক", "উপ-সচিব", "কারিগর", "হিসাবরক্ষক", "প্রধান শিক্ষক"],
+    "institution": ["ঢাকা বিশ্ববিদ্যালয়", "কোলা উচ্চ বিদ্যালয়", "সাভার সরকারি কলেজ", "বাংলাদেশ কৃষি ব্যাংক"],
+    "yes_no": ["হ্যাঁ", "না", "প্রযোজ্য নয়"],
+    "generic_text": ["স্থায়ী", "অবিবাহিত", "বিবাহিত", "ইসলাম", "বাংলাদেশী", "একক", "নিজস্ব"]
+  },
+  "numeric": {
+    "date": [
+      "26-08-2004", "15-03-1985", "01-06-2015", "27-10-2024", "14-07-1991",
+      "09-12-2018", "30-06-2023", "20-01-2005", "05-05-2020", "18-09-2019"
+    ],
+    "amount": [
+      "12,500", "5,00,000", "32,800", "1,20,000", "8,750",
+      "45,000", "2,25,500", "760", "18,400", "3,00,000"
+    ],
+    "phone": [
+      "01712345678", "01874398837", "01935560214", "01611209874",
+      "01522447761", "01798003142"
+    ],
+    "national_id": [
+      "3840384958", "7846568542", "9218094311", "4771558234",
+      "6603491277", "2519870043"
+    ],
+    "account_no": [
+      "1311001467858", "0345612009871", "7788990011223", "2200556677341"
+    ],
+    "roll_no": ["01", "27", "134", "0596", "42", "1108"],
+    "year": ["2011", "2019", "2023", "1998", "2026", "2014"],
+    "count": ["1", "2", "3", "4", "5", "12", "24"],
+    "percentage": ["78.50", "92.25", "64.00", "85.75", "70.10"]
+  }
+}
