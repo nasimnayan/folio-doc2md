@@ -34,6 +34,9 @@ a visibly different design from its Bengali digits.
 All six are distributed upstream under the **SIL Open Font License 1.1**, which permits
 redistribution but **requires the licence text to travel with the fonts**.
 
-> **Outstanding:** the OFL 1.1 text is not yet in this directory. Add `OFL.txt` (copied from
-> the upstream release of each family) before this repository is published or redistributed
-> more widely. Until then these files are committed for internal research reproducibility.
+> **Outstanding — these six files are currently redistributed without the licence text the
+> OFL requires.** They are committed to a branch that is pushed to a public remote, so this is
+> a present defect, not a future one. Fix: add `OFL.txt` for each family, copied from its
+> upstream release. Until that is done the directory is out of compliance with OFL 1.1 §
+> "Copyright Notice and Licence must be distributed with the fonts", even though the fonts
+> themselves are freely redistributable and none is currently used by any script here.

@@ -1,3 +1,10 @@
+> ⚠️ **STALE COPY — NOT THE REGISTERED VERSION.** This is the pre-submission draft. The
+> pre-registration **has been submitted to OSF and timestamped**; the corrected registered
+> version (author list and dates filled in) is held **outside this repository**. The empty
+> `[fill]` brackets below are an artefact of this copy — they do **not** mean the study is
+> unregistered. Use this file as reference text only; the OSF record is authoritative.
+> Post-freeze departures are logged in `../Docs/paper1_deviation_log.md`.
+
 # Pre-Registration — Does Confidence Survive a Change of Script?
 ### A Diagnostic Benchmark for Trust-Signal Transfer in Frozen-LLM Document Extraction
 

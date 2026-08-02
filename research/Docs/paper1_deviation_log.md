@@ -7,8 +7,16 @@ frozen predictions (§6) are not edited post hoc; a failed prediction is reporte
 
 The OSF pre-registration is **submitted and timestamped**; the registered version is held
 outside this repo (the in-repo `../Design/paper1_osf_prereg.md` is a stale pre-submission
-copy with unfilled brackets). Everything below post-dates the freeze. Entries are append-only:
-correct an entry by adding a superseding one, never by rewriting history.
+copy with unfilled brackets, banner-marked as such). Everything below post-dates the freeze.
+Entries are append-only: correct an entry by adding a superseding one, never by rewriting
+history.
+
+> **OWED — registration identifier.** The freeze date is the baseline every entry here is
+> measured against, and it is currently unverifiable from inside this repository. Record the
+> **OSF registration DOI/URL and its timestamp date** on this line. Each entry below asserts
+> it post-dates the freeze; that assertion cannot be checked until this is filled in.
+> *(DEV-01's underlying evidence is dated 2026-07-28, so the registration must predate that
+> for DEV-01 to be a genuine post-freeze deviation rather than a pre-freeze design choice.)*
 
 | ID | Date | Area | One-line |
 |---|---|---|---|
@@ -96,10 +104,26 @@ BaFCo is **retained** in two roles and **removed** from a third:
    this deviation makes that separation load-bearing rather than stylistic.
 2. **The registered "numeral stratum is cleanest but weakest" caveat** (§9 / analysis plan) now
    cuts both ways, and should be restated in the paper with the rendering disclosed up front.
-3. **Licensing.** BaFCo is CC-BY-NC. Neither the corpus nor the rendered stimuli (which contain
-   BaFCo template pixels) are redistributed through this repository — `data/` is gitignored and
-   the stimuli are regenerated with `python research/render_stimuli.py`. Any public release
-   ships the generator and the value pool, not the derived images, and must attribute BaFCo.
+3. **Licensing.** BaFCo is **CC-BY-NC-4.0** (dataset; accompanying code MIT) — non-commercial
+   use only, attribution required. Source: Mausul Azad et al., *"BaFCo: A Document Understanding
+   Benchmark for Complex Bangla Form Comprehension"*, arXiv:2607.05614, HF `Mausul/bafco`.
+   Neither the corpus nor the rendered stimuli (which contain BaFCo template pixels) are
+   redistributed through this repository — `data/` is gitignored and the stimuli are
+   regenerated with `python research/render_stimuli.py`. Any public release ships the generator
+   and the value pool, not the derived images.
+
+   **Disclosure of what IS tracked.** `../bangla_sanity_check.json` (committed, and on a public
+   branch) contains BaFCo-derived annotation content: the **`gold_key_text` string and
+   `gold_bbox_xyxy` for 467 gold *key* boxes across 15 pages**, alongside our own OCR output and
+   per-key metrics. It does **not** contain BaFCo's `value_name` strings — the synthetic gold
+   values that DEV-01 is about are absent. Retained rather than redacted because `gold_key_text`
+   is what makes every per-key CER in that file interpretable and checkable; removing it would
+   leave unverifiable numbers. This is an excerpt (467 of BaFCo's 1,926 KV pairs / 16,382 layout
+   entities) reproduced for research evidence with attribution as above. **Open question for the
+   PI:** MarkFeed is a potentially commercial product, and CC-BY-NC restricts commercial use —
+   if that reading is a concern, the mitigation is a field-level redaction of `gold_key_text`
+   (keeping CER, confidence, ink fraction and bbox) and a regeneration note, at the cost of the
+   file's self-verifiability.
 
 ### Evidence
 
