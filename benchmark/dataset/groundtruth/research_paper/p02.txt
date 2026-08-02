@@ -1,0 +1,70 @@
+M.M. Hossain et al.                                                                                                                             Healthcare Analytics 5 (2024) 100285
+
+vaginal, cesarean, forceps, and vacuum delivery. Usharani et al. [6]     investigated its uses, monitoring, and home management techniques.
+proposed a wireless accelerometer sensor and deep learning-based     Sachian et al. [54] describe how the Raspberry Pi-based prototype will
+wristband framework  for inexpensive  vital sign monitoring. Their    measure air quality metrics in hospital rooms via a TLS/SSL MQTT
+technologyenabled remote monitoring and recording were precise,     connection, enabling real-time data transmission and protecting against
+portable, and stable.                                                      outside attacks. From April 2017 to June 2018, Dutta et  al. [55]
+  Sam et al. [34]demonstrated that using a new invention in remote     collected data through verbatim transcription of recorded interviews
+patient observation systems allowed for patient observation outside of    conducted in a single subdistrict in Bangladesh. They reveal the need to
+clinical contexts, enabled complete access for healthcare institutions,     increase  service  user  knowledge  and  develop  guidelines  for
+and reduced operational costs for social insurance. Sharma et al. [35]     community-level service providers to address maternal mental health
+developed the Enhanced Binary Bat Algorithm (EBBA) and refined it to     issues among expectant women in rural Bangladesh. By utilizing MCPS,
+outperform  other methods  for  selecting  features. This innovative    we create an IoT-based device that predicts maternal health risks, such
+bio-inspired  optimization  algorithm  reduces  computational  costs     as high-risk, moderate-risk, and low-risk pregnancies. This device would
+through precise dimensionality reduction, facilitating proper feature     use ML algorithms to analyze this data in real-time to discern patterns
+selection. Akter et  al. [36]proposed a CPS-based system to collect    and identify potential health risks, enabling healthcare providers to
+real-time values from the community using ML models to predict the     intervene early and improve outcomes for both mother and fetus.
+onset of cardiovascular disease. Learnability is explored in Ref. [37] and
+a framework is proposed in Ref. [38]. According to Kadhim et al. [39],     3. Materials and methods
+the health monitoring system computes ECG, blood pressure, and tem­
+perature monitoring results in less than 1 min. Due to the consolidation        This paper describes the dataset, procedures to sanitize the raw data,
+of multiple medical data sensors onto a single component, the scope is    and exploratory data analysis. In our paper, we discussed and utilized
+also reduced compared to the conventional approach. Consequently,     the techniques of data set knowledge acquisition, careful characteristic
+time-cost complexity is reduced. Miah et al. [40] concludes that MCPS     selection, and experimentation. Fig. 1 demonstrates the block diagram
+are necessary to incorporate a medical device network in the healthcare     of the Proposed Research Methodology.
+industry. Levonevskiy  et  al. [41]demonstrated  that Health  status
+monitoring, patient interaction, data collection and visualization, and     3.1. Demographics
+problem-solving  are  all  possible withMCPS. Jimenez  et  al. [42]
+addressed the use of WBAN in cloud environments and IoT networks, in     We used Bangladesh as a case study for emerging nations, with the
+addition to the security and privacy concerns that MCPSs and digital     possibility of extrapolating our findings to other developing nations and
+twins present. According to Sony and his colleague [43], MCPS will     populations in future studies. This paper examined the age, monthly
+favorably influence the healthcare service delivery’s comprehensive­    income, education level, technological aptitude, and status of expectant
+ness, accessibility, coverage, continuity, quality, person-centeredness,   women who participated in a health surveillance program utilizing IoT
+coordination, accountability, and efficiency dimensions. Using ques­     devices for real-time data collection.
+tionnaires, Shi et al. [44] conducted experimental research with 315        Age: The participants’ ages varied from fifteen to forty-five, with a
+expectant women. The findings indicate that several factors influence    mean of twenty-seven. Most participants (56 %) were between 20 and
+expectant women’s recognition and acceptance of wearable IoT devices.     29. Gender: The research focused on pregnant women and solely
+In another study, Marzia et al. [45] developed a method to monitor and     included female participants. As a result, only women were included in
+predict the level of risk pregnant women in Bangladesh encounter. It     the gender variable for this study. Education: The participants’ levels of
+analyzed expectant women’s health information and risk factors using     education varied, although the majority (66 %) had at least finished
+analytic instruments and ML algorithms. The Modified DT (DAlgorithm     elementary school. Monthly Income: The participants’ monthly incomes
+has the most excellent numerical accuracy at 97 %. They developed a    were divided into four categories and expressed in Bangladeshi Taka
+web application to collect user feedback. Wakschlag et al. [46]provided     (BDT). Ability to Utilize Technology: Participants’ self-reported comfort
+a method for estimating the stress level of expectant women in real-time,     levels with cellphones, internet-enabled gadgets, and health monitoring
+with  the  possibility  of  integrating  the  suggested model  into an    apps were used to gauge their capacity to use technology. Most partic­
+edge-based architecture. Duatt et al. [47] provided an integrated solu­     ipants said they were generally comfortable with technology rather than
+tion for high-risk monitoring of obstetric patients by IoT network-based     IoT devices. The majority of respondents with more than 60 % live in
+sensors in which features are recovered from the observed signal using      cities. On the other hand, 40 % of the respondents now reside in rural
+the feature extraction approach, and then a deep DCGAN-based Classi­     regions. Comprehensive information on the demographic and socio­
+fication system is used to predict the health of the mother and fetus.    economic circumstances of the respondents is provided in Table 1.
+Emergency Diagnostics Section is where Venkata Subramanian et al.
+[48] develop a system of inferential principles that can provide an area     3.2. Pregnancy data collection
+under the curve more significant than 80 % for fetuses, expectant
+women, and emergencies. Chen  al  [49]. MCPS, a medical  field     We constructed our MCPS by integrating a Raspberry Pi 4 Model B
+Cyber-Physical System, is crucial in strengthening national healthcare     single-board computer with various detectors, including heart rate,
+systems by ensuring secure identity verification, access control, and the    blood pressure, glucometer (HbA1c, Fasting hour-m), and temperature
+efficient exchange of extensive medical data. Paul et al. [50] demon­     sensors (see Table 2). Alongside this, we primarily used a sphygmoma­
+strate that socio-demographic factors, including education, household    nometer to measure Blood pressure (systolic and diastolic). Body mass
+wealth, urbanization, caste, religion, women’s age, marriage age, media     index (BMI) was manually taken from the patient. This system auto­
+exposure, and regional location, notably impact maternal healthcare     matically captures sensor data and transmits it to the cloud. The server
+utilization. Marques et al. [51] proposed a comprehensive strategy for     in the cloud automatically receives data via a wireless connection. The
+continuous  high-risk  patient  surveillance  in  hospitals based on a     data was converted to a CSV file and then downloaded for evaluation.
+network of IoT sensors and devices. According to Islam et al. [52], ML    The system was strategically positioned in various locations, including
+has substantially improved the best method to deliver a baby and the      clinics, hospitals, and the homes of expectant women, to collect a vast
+identification of numerous complications during delivery. Li et al. [53]     array of data. Once every 30 min, the device was configured to collect
+presented an innovative, cutting-edge, and distinctive paradigm for     data from the sensor at regular intervals throughout the day. Patients
+smart maternal healthcare services that employ wearable technology    were instructed to wear the device.
+and its core technologies. The obstetrics departments of hospitals also        to record measurements at specific periods throughout the day. This
+
+                                                                        3

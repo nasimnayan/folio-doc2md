@@ -1,0 +1,30 @@
+case_id,src_path,page,category,lang,gt_type,n_tables
+# --- Digital English (auto GT trusted). Only research_paper is genuine clean Unicode
+#     English (wordiness 0.96). prothomalo1 was DROPPED: it is a web page printed to PDF
+#     (nav chrome + PUA icons), not document content. ---
+research_paper,benchmark_data/research paper.pdf,0,digital_en,EN,auto,0
+research_paper,benchmark_data/research paper.pdf,1,digital_en,EN,auto,0
+research_paper,benchmark_data/research paper.pdf,2,digital_en,EN,auto,0
+# --- Digital Bangla — gt_type=manual on purpose. gadget1/gadget3 LOOK English but are
+#     legacy Bijoy-encoded বাংলাদেশ গেজেট pages (text layer extracts as Latin gibberish,
+#     wordiness 0.33/0.52); gadget2 is partially Bijoy. All three render Bangla, so they are
+#     valid digital_bn cases once their text is hand-typed into groundtruth/<case>/pNN.txt. ---
+gadget1,benchmark_data/gadget1.pdf,0,digital_bn,BN,manual,0
+gadget3,benchmark_data/gadget3.pdf,0,digital_bn,BN,manual,0
+gadget2,benchmark_data/gadget2.pdf,0,digital_bn,BN,manual,0
+gadget2,benchmark_data/gadget2.pdf,1,digital_bn,BN,manual,0
+# --- Scanned Bangla newspaper (manual GT required: text layer is masthead/date only) ---
+jugantor4,benchmark_data/Jugantor Epaper4.pdf,0,scanned_bn,BN,manual,0
+jugantor4,benchmark_data/Jugantor Epaper4.pdf,1,scanned_bn,BN,manual,0
+jugantor1,benchmark_data/Jugantor Epaper1.pdf,0,scanned_bn,BN,manual,0
+jugantor7,benchmark_data/Jugantor Epaper7.pdf,0,scanned_bn,BN,manual,0
+jugantor_png,benchmark_data/Jugantor-২৪ জুন ২০২৬.png,0,scanned_bn,BN,manual,0
+# --- Difficult / book scans (manual GT required; annotate n_tables on table pages) ---
+biology,benchmark_data/complex pdf/Biology 1st Paper-New Edition(Educationblog24.Com).pdf,10,difficult,BN,manual,0
+biology,benchmark_data/complex pdf/Biology 1st Paper-New Edition(Educationblog24.Com).pdf,11,difficult,BN,manual,0
+scanned1,benchmark_data/scanned1.pdf,0,difficult,BN,manual,0
+scanned1,benchmark_data/scanned1.pdf,1,difficult,BN,manual,0
+# --- Scanned mixed Bangla+English (manual GT required) ---
+bangla_english,benchmark_data/bangla+english.pdf,0,scanned_mix,MIX,manual,0
+bangla_english,benchmark_data/bangla+english.pdf,1,scanned_mix,MIX,manual,0
+scanned2,benchmark_data/scanned2( bangla+english).pdf,0,scanned_mix,MIX,manual,0

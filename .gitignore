@@ -68,3 +68,14 @@ research/venv-llm/
 
 # research/new_1: generated validation plot (regenerable from the tracked *.py + *.csv)
 research/new_1/*.png
+
+# data/: third-party research corpora (BaFCo, CORD, DocILE, ...) plus everything derived
+# from them. ~4.2 GB, and the licences are not ours to sub-distribute — BaFCo is CC-BY-NC,
+# so it must be fetched from its own source, never redistributed through this repo. That
+# includes data/markfeed_bangla/rendered/ (stimuli rendered ON TOP of BaFCo template
+# pixels — regenerable with `python research/render_stimuli.py`).
+# KEEP tracked: our own acquisition docs + download scripts, so the corpora stay
+# reproducible from an empty checkout. `data/*` (not `data/`) so the negations below work.
+data/*
+!data/*.md
+!data/*.py

@@ -1,0 +1,61 @@
+                                                          Healthcare Analytics 5 (2024) 100285
+
+                                                 Contents lists available at ScienceDirect
+                             Healthcare Analytics
+
+
+                                           journal homepage: www.elsevier.com/locate/health
+
+
+A Medical Cyber-physical system for predicting maternal health in
+developing countries using machine learning
+Mohammad Mobarak Hossain a,*, Mohammod Abdul Kashem a, Nasim Mahmud Nayan b,
+Mohammad Asaduzzaman Chowdhury c
+a Department of Computer Science and Engineering, Dhaka University of Engineering and Technology (DUET), Gazipur, 1707, Bangladesh
+b Department of Computer Science and Engineering, University of Information Technology and Sciences (UITS), Dhaka, 1212, Bangladesh
+c Department of Mechanical Engineering, Dhaka University of Engineering and Technology (DUET), Gazipur, 1707, Bangladesh
+
+
+A R T I C L E  I N F O                  A B S T R A C T
+
+Handling Editor: Madijd Tavana                              It is essential to monitor any health issues during pregnancy to ensure a safe delivery because pregnancy is
+                                                     crucial for both mother and child. However, developing countries have poor access to healthcare, making
+Keywords:                                   managing possible health risks during pregnancy challenging. An Internet of Things (IoT)-based Medical Cyber-
+Machine learning                                   Physical System (MCPS) can offer a valuable and affordable solution for anticipating and controlling health
+Medical cyber-physical system                      hazards during pregnancy to solve this issue. This paper presents the design and development of an MCPS forInternet of things                                                 recognizing health risks in pregnant women in developing countries. The system collects key health metrics usingPregnancy
+Health risks                                      temperature, blood pressure, glucose levels, and heart rate sensors. It automatically considers risk factors to
+Real-time data                                       predict health risks using Machine Learning (ML) and sends them to the nearest clinic or hospital. Patients can
+                                            manually enter their risk factors into the program and talk with a doctor through it. The efficacy of the proposed
+                                   MCPS is evaluated using a dataset of pregnant women, and the results demonstrate that the system can accu­
+                                                      rately detect health issues during pregnancy. Medical experts can.
+                                              enhance maternal and fetal health outcomes using the systems real-time data collecting and processing ca­
+                                                          pabilities. Despite restricted access to healthcare in developing countries, the proposed MCPS provides a valuable
+                                          and economical method of addressing pregnancy-related health risks. The MCPS can assist medical personnel in
+                                          making quick and informed choices, enhancing the level of care provided to expectant mothers and their unborn
+                                                    children.
+
+
+1. Introduction                                                        Organization, 94 % of all maternal deaths occur in low-income and
+                                                                    lower-middle-income countries, where.
+   Information technology (IT) is crucial for risk management, clinical       810 women per day perish from complications during childbirth and
+decision support, and healthcare [1]. While IT has enabled the gath­    pregnancy [2]. Despite technological advancements, more access to
+ering, processing, and transmitting of data from sensors and wearables,     quality maternal health monitoring systems must be needed, especially
+there still needs to be a gap in its practical application for maternal     in resource-limited settings. By combining the strengths of MCPS, the
+health, especially in developing countries.                                  Internet of Things (IoT), and ML for efficient maternal health moni­
+   This research addresses this gap by introducing a novel Medical     toring, this article intends to close the gap. Women experience diffi­
+Cyber-Physical System (MCPS) tailored for predicting and monitoring      culties with their maternal health during pregnancy, childbirth, and the
+maternal health  risks.  It allows medical professionals to remotely    postpartum period [3]. Due to geography, economics, or healthcare
+monitor the health of pregnant patients, identify issues, and treat them     infrastructure, it is challenging to obtain pregnancy monitoring systems
+as soon as they arise.                                                          [4]. Pregnant women should have equal access to care and monitoring
+   During a woman’s pregnancy, it is essential to guarantee the welfare     options to receive adequate compensation and care [5]. Clinical usage
+of both  the mother and  fetus.  According  to  the World  Health     validation  is  essential, so the dependability and precision of the
+
+
+ * Corresponding author.
+    E-mail  addresses:  mobarak.hossain@uits.edu.bd  (M.M.  Hossain),  drkashemll@duet.ac.bd  (M.A.  Kashem),  smnoyan670@gmail.com  (N.M.  Nayan),
+asadzmn2014@yahoo.com (M.A. Chowdhury).
+https://doi.org/10.1016/j.health.2023.100285
+Received 4 May 2023; Received in revised form 19 October 2023; Accepted 22 November 2023
+Available online 28 November 2023
+2772-4425/© 2023 The Authors. Published by Elsevier Inc. This is an open access article under the CC BY-NC-ND license (http://creativecommons.org/licenses/by-
+nc-nd/4.0/).
